@@ -4,7 +4,7 @@
  * 流程：
  *  1. 前端呼叫 mcs_generateStoryboard，帶上：cover base64 + 風格 array + Turnstile token
  *  2. 後端先驗 Turnstile token（防刷）
- *  3. 用 @google/genai 呼叫 gemini-2.5-flash（多模態 + JSON mode）
+ *  3. 用 @google/genai 呼叫 gemini-3.5-flash-lite（多模態 + JSON mode）
  *  4. 結構化 JSON 回前端
  */
 
@@ -68,7 +68,7 @@ const GEMINI_API_KEY = defineSecret('MCS_GEMINI_API_KEY');
 const TURNSTILE_SECRET = defineSecret('MCS_TURNSTILE_SECRET');
 
 // ---- 模型設定 ----
-const MODEL_ID = 'gemini-2.5-flash';
+const MODEL_ID = 'gemini-3.5-flash-lite'; // gemini-2.5-flash 已於 2026-12-01 停用
 
 // ---- 共用：建立 Gemini client ----
 function buildGenAI() {
